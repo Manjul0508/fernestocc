@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171612" />
+  <title>Furnesto — 2 Week Content Calendar</title>
+  <meta name="description" content="A production-friendly two-week Furnesto content calendar for architects, home buyers and commercial projects." />
+  <style>
+    :root {
+      --bg: #f3f0e9;
+      --ink: #171612;
+      --muted: #736f65;
+      --line: rgba(23,22,18,.12);
+      --card: rgba(255,255,255,.72);
+      --accent: #c9a875;
+      --accent-2: #756148;
+      --dark: #191815;
+      --cream: #f8f5ef;
+      --radius: 28px;
+      --shadow: 0 18px 60px rgba(34, 29, 21, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 7%, rgba(201,168,117,.18), transparent 28%),
+        radial-gradient(circle at 89% 12%, rgba(117,97,72,.12), transparent 24%),
+        linear-gradient(180deg, #f7f4ee 0%, #f1eee7 52%, #ece8df 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.modal-open { overflow: hidden; }
+    ::selection { background: #1d1b17; color: #fff; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      z-index: 120;
+      background: linear-gradient(90deg, var(--accent), #8d7556);
+      box-shadow: 0 0 22px rgba(201,168,117,.45);
+    }
+
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    nav {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      width: min(1180px, calc(100% - 40px));
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255,255,255,.55);
+      background: rgba(244,241,234,.72);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(36,31,23,.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      letter-spacing: .12em;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--dark);
+      color: #f6f0e6;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    .nav-meta { color: var(--muted); font-size: 12px; }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      align-items: center;
+      padding: 100px 0 64px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 44px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,.52);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #5c554a;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 5px rgba(117,97,72,.10);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(54px, 8.5vw, 126px);
+      line-height: .88;
+      letter-spacing: -.065em;
+      max-width: 920px;
+      font-weight: 720;
+    }
+
+    .hero .serif {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-2);
+    }
+
+    .hero-copy {
+      margin-top: 34px;
+      max-width: 720px;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.6;
+      color: #605b52;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 8px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.52);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 40px rgba(42,35,26,.06);
+    }
+
+    .stat-number { font-size: 38px; font-weight: 750; letter-spacing: -.05em; }
+    .stat-label { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .production-note {
+      margin-top: 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #5e584f;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.45);
+    }
+
+    section { padding: 64px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    h2 {
+      margin: 7px 0 0;
+      font-size: clamp(34px, 5vw, 66px);
+      letter-spacing: -.05em;
+      line-height: .96;
+    }
+
+    .section-desc {
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .filterbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 28px 0 30px;
+    }
+
+    .filter {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.44);
+      color: #5d574e;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .filter:hover, .filter.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+      transform: translateY(-1px);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .idea-card {
+      grid-column: span 6;
+      min-height: 360px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: rgba(255,255,255,.62);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .idea-card:nth-child(3n+1) { grid-column: span 7; }
+    .idea-card:nth-child(3n+2) { grid-column: span 5; }
+
+    .idea-card::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      right: -80px;
+      top: -75px;
+      background: radial-gradient(circle, rgba(201,168,117,.30), rgba(201,168,117,0));
+      transition: transform .5s ease;
+      pointer-events: none;
+    }
+
+    .idea-card::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 74px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .idea-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 72px rgba(34,29,21,.14);
+      border-color: rgba(117,97,72,.24);
+    }
+
+    .idea-card:hover::before { transform: scale(1.25); }
+    .idea-card.hidden { display: none; }
+
+    .card-top, .card-bottom { position: relative; z-index: 2; }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 750;
+      color: #6c655a;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: #1f1e1a;
+      color: #fff;
+      letter-spacing: .08em;
+    }
+
+    .idea-card h3 {
+      margin: 26px 0 13px;
+      max-width: 90%;
+      font-size: clamp(30px, 4vw, 51px);
+      letter-spacing: -.045em;
+      line-height: .95;
+      font-weight: 720;
+    }
+
+    .hook {
+      color: #625c52;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.45;
+      max-width: 86%;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 26px;
+      color: #655f55;
+      font-size: 12px;
+    }
+
+    .audience-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 7px;
+      background: var(--accent-2);
+    }
+
+    .open-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      font-size: 17px;
+      transition: .25s ease;
+      background: rgba(255,255,255,.48);
+    }
+
+    .idea-card:hover .open-mark {
+      transform: rotate(45deg);
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .audience-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .audience-card {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: rgba(255,255,255,.48);
+      min-height: 205px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .audience-card .num {
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #746d61;
+      font-weight: 750;
+    }
+
+    .audience-card h4 { margin: 34px 0 10px; font-size: 23px; letter-spacing: -.025em; }
+    .audience-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .rule {
+      margin: 40px 0 0;
+      padding: 28px;
+      border-radius: 28px;
+      background: var(--dark);
+      color: #f4efe6;
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 26px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .rule::after {
+      content: "F";
+      position: absolute;
+      right: -25px;
+      bottom: -92px;
+      font-family: Georgia, serif;
+      font-size: 300px;
+      line-height: 1;
+      color: rgba(255,255,255,.035);
+      pointer-events: none;
+    }
+
+    .rule strong { font-size: clamp(30px, 4vw, 52px); letter-spacing: -.04em; line-height: .96; }
+    .rule p { margin: 0; color: rgba(244,239,230,.68); line-height: 1.65; max-width: 650px; }
+
+    footer {
+      padding: 80px 0 42px;
+      color: #6b655b;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      margin-top: 60px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background: rgba(19,18,15,.48);
+      backdrop-filter: blur(15px);
+    }
+
+    .modal.open { display: grid; animation: fade .24s ease both; }
+    @keyframes fade { from { opacity:0; } to { opacity:1; } }
+
+    .modal-panel {
+      width: min(980px, 100%);
+      max-height: min(88vh, 900px);
+      overflow: auto;
+      border-radius: 32px;
+      background: #f8f5ef;
+      box-shadow: 0 40px 100px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.6);
+      padding: 32px;
+      position: relative;
+      animation: rise .36s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes rise { from { transform: translateY(24px) scale(.985); opacity:0; } to { transform:none; opacity:1; } }
+
+    .close {
+      position: sticky;
+      float: right;
+      top: 0;
+      margin-left: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.88);
+      cursor: pointer;
+      font-size: 20px;
+      z-index: 5;
+    }
+
+    .modal-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-top: 4px;
+    }
+
+    .modal h3 {
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: .92;
+      letter-spacing: -.055em;
+      margin: 14px 0 16px;
+      max-width: 780px;
+    }
+
+    .modal .lead {
+      max-width: 780px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.5;
+      color: #5f584e;
+      margin-bottom: 28px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .detail-block {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      padding: 20px;
+      background: rgba(255,255,255,.55);
+    }
+
+    .detail-block.full { grid-column: 1 / -1; }
+    .detail-title {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #756c5e;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .detail-block p, .detail-block li { color: #585248; line-height: 1.58; font-size: 14px; }
+    .detail-block ul { margin: 0; padding-left: 18px; }
+    .detail-block p { margin: 0; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.2,1);
+    }
+
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-side { grid-template-columns: repeat(3,1fr); }
+      .calendar-grid { grid-template-columns: 1fr; }
+      .idea-card, .idea-card:nth-child(3n+1), .idea-card:nth-child(3n+2) { grid-column: auto; }
+      .audience-wrap { grid-template-columns: 1fr; }
+      .rule { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-block.full { grid-column: auto; }
+      nav { border-radius: 22px; }
+    }
+
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 24px, 1180px); }
+      nav { width: min(100% - 24px, 1180px); top: 10px; }
+      .nav-meta { display: none; }
+      .hero { padding-top: 76px; min-height: auto; }
+      .hero-side { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(52px, 16vw, 84px); }
+      .section-head { align-items: start; flex-direction: column; }
+      .idea-card { min-height: 330px; padding: 22px; }
+      .idea-card h3 { max-width: 100%; }
+      .hook { max-width: 100%; }
+      .modal { padding: 10px; }
+      .modal-panel { border-radius: 24px; padding: 22px; max-height: 94vh; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="progress" id="progress"></div>
+
+  <nav>
+    <a class="brand" href="#top"><span class="brand-mark">F</span> Furnesto Content Lab</a>
+    <div class="nav-meta">2 Weeks · 8 Content Pieces · Production Friendly</div>
+  </nav>
+
+  <main id="top">
+    <header class="hero shell">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow reveal">11–23 August 2026</div>
+          <h1 class="reveal">Content that looks <span class="serif">expensive</span> without an expensive shoot.</h1>
+          <p class="hero-copy reveal">A two-week Furnesto calendar built around what is realistically available: factory clips, strong finished-site footage, detail shots, motion graphics and one founder-led reel.</p>
+          <div class="production-note reveal">
+            <span class="pill">Factory Footage</span>
+            <span class="pill">Best Site Clips</span>
+            <span class="pill">Detail Close-ups</span>
+            <span class="pill">1 Founder Reel Max</span>
+          </div>
+        </div>
+        <div class="hero-side reveal">
+          <div class="stat-card"><div class="stat-number">4</div><div class="stat-label">pieces per week</div></div>
+          <div class="stat-card"><div class="stat-number">2+2</div><div class="stat-label">reels + posts every week</div></div>
+          <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">audiences, each with a different reason to care</div></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="shell" id="calendar">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">The Calendar</div>
+          <h2>Click any idea.<br/>See the full execution.</h2>
+        </div>
+        <div class="section-desc">Every reel below can be made from existing factory or project footage except the one founder-led format. Posts are designed as high-end carousels using detail/site photos plus typography.</div>
+      </div>
+
+      <div class="filterbar reveal" aria-label="Filter content ideas">
+        <button class="filter active" data-filter="all">All 8</button>
+        <button class="filter" data-filter="architect">Architects</button>
+        <button class="filter" data-filter="home">Home Buyers</button>
+        <button class="filter" data-filter="commercial">Commercial</button>
+        <button class="filter" data-filter="reel">Reels</button>
+        <button class="filter" data-filter="post">Posts</button>
+      </div>
+
+      <div class="calendar-grid" id="ideaGrid"></div>
+    </section>
+
+    <section class="shell">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Audience Logic</div>
+          <h2>Same factory.<br/>Three different stories.</h2>
+        </div>
+      </div>
+
+      <div class="audience-wrap">
+        <article class="audience-card reveal">
+          <div class="num">01 · Partner Audience</div>
+          <h4>Architects & Interior Designers</h4>
+          <p>Make Furnesto feel like the execution partner that understands drawings, details, timelines and repeatable production—not another vendor begging for collaboration.</p>
+        </article>
+        <article class="audience-card reveal">
+          <div class="num">02 · Direct Buyer</div>
+          <h4>Homes & Studios</h4>
+          <p>Turn technical quality into simple, relatable reasons to trust Furnesto: planning, storage, finish, usability and what the furniture feels like after the handover excitement is gone.</p>
+        </article>
+        <article class="audience-card reveal">
+          <div class="num">03 · Scale Audience</div>
+          <h4>Commercial Projects</h4>
+          <p>Show systems, consistency, finish quality and execution at scale for clinics, hospitals, offices, education, retail and hospitality environments.</p>
+        </article>
+      </div>
+
+      <div class="rule reveal">
+        <strong>One production rule.</strong>
+        <p>No concept should depend on actors, elaborate sets or fake lifestyle scenes. If an idea cannot work with factory footage, existing site footage, close-ups, typography or the founder speaking directly to camera, it does not belong in this calendar.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div>Furnesto · 2 Week Social Content Calendar</div>
+    <div>Built for practical production + premium positioning</div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" id="modalPanel">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const ideas = [
+      {
+        date: '11 Aug · Week 1', type: 'Reel', typeKey: 'reel', audience: 'Architects & Interior Designers', audienceKey: 'architect',
+        title: 'THE FACTORY TRANSLATOR',
+        hook: '“What an architect sends vs. what the factory understands.”',
+        concept: 'Use a real drawing, mood board or reference detail as the opening visual, then cut directly into relevant factory processes and the final installed result. The content makes the factory feel like a design-literate execution partner without needing actors.',
+        shoot: ['Screen-record / photograph one approved drawing or reference detail.', 'Use existing cutting, edge-banding, drilling, CNC, assembly or finishing clips.', 'End on the closest matching finished project detail.', 'Use kinetic labels such as: DRAWING → MATERIAL → MACHINE → DETAIL → SITE.'],
+        edit: 'Fast, precise, satisfying. Macro cuts, machine sounds, subtle bass, clean typography. Avoid a generic “factory tour” feel.',
+        caption: 'A design should not get lost between the drawing and the workshop. Furnesto turns intent into execution.',
+        cta: 'Architects & designers: send the detail. Let’s build it properly.',
+        assets: 'Factory clips + one real drawing/reference + one finished-site clip.'
+      },
+      {
+        date: '13 Aug · Week 1', type: 'Post', typeKey: 'post', audience: 'Home Buyers', audienceKey: 'home',
+        title: 'BEAUTIFUL FROM FAR. BETTER UP CLOSE.',
+        hook: 'A carousel where every swipe gets closer instead of showing a new room.',
+        concept: 'Start with the best full-room photograph. Each following slide zooms deeper into the same project: alignment, edge, drawer, hardware, internal storage and joinery. The final slide explains that good interiors are not only about the wide shot.',
+        shoot: ['Use one strong completed project only.', 'Slide 1: full room.', 'Slides 2–6: increasingly close detail crops.', 'Final slide: “The photo gets closer. The quality should not disappear.”'],
+        edit: 'Editorial, architectural and minimal. Large margins, very little copy, premium close-up crops.',
+        caption: 'The best interiors survive the zoom-in.',
+        cta: 'Planning your space? Talk to Furnesto before you finalize the furniture.',
+        assets: 'Existing site photos; no new shoot required if high-resolution images exist.'
+      },
+      {
+        date: '15 Aug · Week 1', type: 'Reel', typeKey: 'reel', audience: 'Commercial Projects', audienceKey: 'commercial',
+        title: 'ONE DESIGN. 37 TIMES.',
+        hook: '“Making one unit look good is design. Making 37 look identical is a system.”',
+        concept: 'Show repetition at scale: identical workstations, cabinets, desks, counters or modules in production and at site. This transforms repetitive footage into proof of commercial capability.',
+        shoot: ['Open on one perfect finished unit.', 'Hard cut to rows/stacks of repeated components in factory.', 'Show measuring, drilling jigs, edge finishing, assembly lines or stacked panels.', 'Finish with the completed commercial site / repeated modules.'],
+        edit: 'Use repetition as the visual trick: rhythmic cuts on every beat, count-up typography 01 / 02 / 03 / …, then reveal the full scale.',
+        caption: 'Commercial execution is not about making one piece right. It is about making every piece right.',
+        cta: 'For office, clinic, hospital, education, retail or hospitality projects: discuss your BOQ with Furnesto.',
+        assets: 'Factory repetition footage + commercial-site clips.'
+      },
+      {
+        date: '16 Aug · Week 1', type: 'Post', typeKey: 'post', audience: 'Architects & Interior Designers', audienceKey: 'architect',
+        title: 'THE 1 MM MUSEUM',
+        hook: '“Things your client may never notice. You definitely will.”',
+        concept: 'Treat tiny execution details like museum exhibits. Each slide is one close-up detail with an exhibit number and a short line: gap consistency, edge finishing, grain continuity, hardware alignment, corner finish, shutter alignment.',
+        shoot: ['Shoot 5–6 macro photos inside the factory or best site.', 'Use consistent lighting and straight framing.', 'No person required.', 'Each slide should feature just one detail and one very short observation.'],
+        edit: 'Museum / gallery aesthetic: ivory background, small exhibit labels, oversized detail photography, restrained serif typography.',
+        caption: 'Clients see the room. Designers notice the millimetres.',
+        cta: 'For architects who care about what happens after the drawing leaves the studio.',
+        assets: 'Macro factory/site photos. Can be shot with a good phone camera.'
+      },
+      {
+        date: '18 Aug · Week 2', type: 'Reel', typeKey: 'reel', audience: 'Home Buyers', audienceKey: 'home',
+        title: 'DON’T CHOOSE YOUR INTERIOR IN 7 SECONDS',
+        hook: 'Founder reel: “A beautiful Pinterest image can make you choose the wrong interior in seven seconds.”',
+        concept: 'This is the one founder-led reel. The founder speaks in Hinglish while B-roll covers the jump cuts. The message: do not choose only from looks—think about storage, dimensions, movement, maintenance, material and daily use.',
+        shoot: ['Founder speaking in factory or completed site; simple standing frame.', 'Overlay B-roll whenever the founder mentions storage, hardware, factory finishing or site usage.', 'Keep spoken section around 25–35 seconds.', 'Shoot vertically, natural light, clean audio.'],
+        edit: 'Confident, conversational, premium subtitles. Use 3–4 short punch-in cuts and B-roll overlays so it never becomes a static talking-head reel.',
+        caption: 'Save the Pinterest reference. Then build for real life.',
+        cta: 'Send us your reference image and space dimensions. We’ll tell you what needs to change before it gets built.',
+        assets: 'Founder + factory/site B-roll.'
+      },
+      {
+        date: '20 Aug · Week 2', type: 'Post', typeKey: 'post', audience: 'Commercial Projects', audienceKey: 'commercial',
+        title: 'THE ROOM WITHOUT PEOPLE',
+        hook: '“Can you tell what this space is designed to do without seeing a single person?”',
+        concept: 'Use a completed commercial site and annotate the furniture around workflow: reception queue, storage access, workstation density, cable management, cleaning access, patient/customer movement, waiting zones. It makes Furnesto look thoughtful rather than decorative.',
+        shoot: ['Choose one best commercial project.', 'Use one wide image as the base.', 'Create 4–6 slides highlighting different functional decisions.', 'No additional video shoot needed.'],
+        edit: 'Architectural markup style: fine arrows, circles, plan-like annotations, calm typography.',
+        caption: 'Commercial interiors are successful when the space works even before it looks impressive.',
+        cta: 'Planning a commercial project? Share the floor plan or BOQ with Furnesto.',
+        assets: 'Existing project images + graphic annotations.'
+      },
+      {
+        date: '22 Aug · Week 2', type: 'Reel', typeKey: 'reel', audience: 'Architects & Interior Designers', audienceKey: 'architect',
+        title: 'SOUND OF PRECISION',
+        hook: 'No voiceover. No trending dialogue. Just the factory sounding expensive.',
+        concept: 'Create an ASMR-style reel entirely from satisfying factory sounds: machine starting, panel cut, edge banding, drill, click of hardware, drawer close, protective film peel, final shutter close. The edit itself becomes the hook.',
+        shoot: ['Capture 8–12 very short factory actions with original sound.', 'Frame each action close and clean.', 'Include one final site reveal after the last factory sound.', 'Avoid background talking where possible.'],
+        edit: 'No music for the first half. Let the mechanical sounds create rhythm. Optional minimal ambient track after the site reveal.',
+        caption: 'Some brands show the result. We thought you should hear how it gets made.',
+        cta: 'Designed by you. Produced with Furnesto.',
+        assets: 'Fresh or existing factory close-up clips; phone audio is enough if the room is controlled.'
+      },
+      {
+        date: '23 Aug · Week 2', type: 'Post', typeKey: 'post', audience: 'Home Buyers', audienceKey: 'home',
+        title: 'DAY 1 / DAY 180',
+        hook: '“Your interior should not peak on handover day.”',
+        concept: 'A comparison-style carousel about what really matters after six months: alignment, cleaning, usable storage, hardware feel, movement and daily convenience. The content can use the same finished-site images with minimal typography; it does not require actual six-month-before-and-after photos.',
+        shoot: ['Use the best existing kitchen/wardrobe/site visuals.', 'Pair each visual with a Day 1 expectation and a Day 180 question.', 'Examples: Looks seamless → Still aligned? / Huge storage → Actually usable? / Premium surface → Easy to maintain?'],
+        edit: 'Split-layout editorial carousel. Day 1 copy small; Day 180 question large. Keep the visual premium rather than “tips & tricks” looking.',
+        caption: 'Handover is one day. Living with the furniture is every day after that.',
+        cta: 'Build for Day 180, not only Day 1.',
+        assets: 'Existing residential project images.'
+      }
+    ];
+
+    const grid = document.getElementById('ideaGrid');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.getElementById('closeModal');
+
+    function renderCards() {
+      grid.innerHTML = ideas.map((idea, i) => `
+        <article class="idea-card reveal" data-index="${i}" data-tags="${idea.typeKey} ${idea.audienceKey}" tabindex="0" aria-label="Open ${idea.title}">
+          <div class="card-top">
+            <div class="meta-row">
+              <span>${idea.date}</span>
+              <span class="type-badge">${idea.type}</span>
+            </div>
+            <h3>${idea.title}</h3>
+            <div class="hook">${idea.hook}</div>
+          </div>
+          <div class="card-bottom">
+            <span><span class="audience-dot"></span>${idea.audience}</span>
+            <span class="open-mark">+</span>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.idea-card').forEach(card => {
+        card.addEventListener('click', () => openIdea(Number(card.dataset.index)));
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIdea(Number(card.dataset.index)); }
+        });
+      });
+      observeReveals();
+    }
+
+    function openIdea(i) {
+      const x = ideas[i];
+      modalContent.innerHTML = `
+        <div class="modal-tag">${x.date} · ${x.type} · ${x.audience}</div>
+        <h3 id="modalTitle">${x.title}</h3>
+        <div class="lead">${x.hook}</div>
+        <div class="detail-grid">
+          <div class="detail-block full"><div class="detail-title">The Core Idea</div><p>${x.concept}</p></div>
+          <div class="detail-block"><div class="detail-title">What To Shoot / Use</div><ul>${x.shoot.map(s => `<li>${s}</li>`).join('')}</ul></div>
+          <div class="detail-block"><div class="detail-title">Editing Direction</div><p>${x.edit}</p></div>
+          <div class="detail-block"><div class="detail-title">Caption Direction</div><p>${x.caption}</p></div>
+          <div class="detail-block"><div class="detail-title">CTA</div><p>${x.cta}</p></div>
+          <div class="detail-block full"><div class="detail-title">Production Requirement</div><p>${x.assets}</p></div>
+        </div>`;
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+      setTimeout(() => closeModal.focus(), 20);
+    }
+
+    function shutModal() {
+      modal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    closeModal.addEventListener('click', shutModal);
+    modal.addEventListener('click', e => { if (e.target === modal) shutModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') shutModal(); });
+
+    document.querySelectorAll('.filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.idea-card').forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && !card.dataset.tags.includes(filter));
+        });
+      });
+    });
+
+    function observeReveals() {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+    }
+
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.getElementById('progress').style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+    }, { passive: true });
+
+    renderCards();
+    observeReveals();
+  </script>
+</body>
+</html>
